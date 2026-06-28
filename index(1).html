@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Centre Polytechnique de Formation</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+overflow-x:hidden;
+background:black;
+}
+
+/* =========================
+SLIDER
+========================= */
+
+.slider{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-2;
+}
+
+.slider img{
+position:absolute;
+width:100%;
+height:100%;
+object-fit:cover;
+opacity:0;
+animation:slide 40s infinite;
+}
+
+.slider img:nth-child(1){animation-delay:0s;}
+.slider img:nth-child(2){animation-delay:5s;}
+.slider img:nth-child(3){animation-delay:10s;}
+.slider img:nth-child(4){animation-delay:15s;}
+.slider img:nth-child(5){animation-delay:20s;}
+.slider img:nth-child(6){animation-delay:25s;}
+.slider img:nth-child(7){animation-delay:30s;}
+.slider img:nth-child(8){animation-delay:35s;}
+
+@keyframes slide{
+
+0%{
+opacity:0;
+}
+
+5%{
+opacity:1;
+}
+
+20%{
+opacity:1;
+}
+
+25%{
+opacity:0;
+}
+
+100%{
+opacity:0;
+}
+
+}
+
+.overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+z-index:-1;
+}
+
+/* =========================
+ACCUEIL
+========================= */
+
+#accueil{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+color:white;
+}
+
+#accueil h1{
+font-size:20px;
+margin-bottom:20px;
+text-shadow:2px 2px 10px black;
+}
+
+#accueil p{
+font-size:12px;
+margin-bottom:40px;
+max-width:800px;
+}
+
+/* =========================
+BOUTONS
+========================= */
+
+.boutons{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.btn{
+border:none;
+padding:12px 20px;
+font-size:12px;
+font-weight:bold;
+border-radius:12px;
+cursor:pointer;
+color:white;
+transition:0.3s;
+}
+
+.btn:hover{
+transform:scale(1.05);
+}
+
+.resine{
+background:#27ae60;
+}
+
+.electro{
+background:#2980b9;
+}
+
+.energie{
+background:#e67e22;
+}
+
+/* =========================
+FORMULAIRE
+========================= */
+
+#formulaire{
+display:none;
+min-height:100vh;
+justify-content:center;
+align-items:center;
+padding:30px;
+}
+
+.carte{
+width:100%;
+max-width:650px;
+background:rgba(0,0,0,0.75);
+padding:30px;
+border-radius:20px;
+color:white;
+backdrop-filter:blur(5px);
+}
+
+.carte h2{
+margin-bottom:20px;
+text-align:center;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:none;
+border-radius:10px;
+font-size:13px;
+}
+
+.valider{
+width:100%;
+background:#00b894;
+margin-top:10px;
+}
+
+.retour{
+width:100%;
+background:#636e72;
+margin-top:10px;
+}
+
+#resultat{
+margin-top:20px;
+font-size:12px;
+font-weight:bold;
+text-align:center;
+color:#2ecc71;
+}
+
+/* =========================
+RÉSEAUX SOCIAUX
+========================= */
+
+.reseaux{
+text-align:center;
+padding:25px;
+background:rgba(0,0,0,0.6);
+color:white;
+}
+
+.reseaux h3{
+margin-bottom:15px;
+}
+
+.reseaux a{
+font-size:20px;
+margin:10px;
+text-decoration:none;
+transition:0.3s;
+}
+
+.reseaux a:hover{
+transform:scale(1.2);
+}
+
+/* =========================
+RESPONSIVE
+========================= */
+
+@media(max-width:768px){
+
+#accueil h1{
+font-size:20px;
+}
+
+#accueil p{
+font-size:12px;
+}
+
+.btn{
+font-size:13px;
+padding:14px 20px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- =========================
+MUSIQUE AUTOMATIQUE
+========================= -->
+
+<!-- MUSIQUE -->
+
+<audio id="musique" loop>
+
+<source src="musique.mp3" type="audio/mpeg">
+
+</audio>
+
+<script>
+
+window.addEventListener("load", function(){
+
+const musique = document.getElementById("musique");
+
+musique.volume = 1;
+
+const lancerMusique = async () => {
+
+try{
+
+await musique.play();
+
+}catch(error){
+
+console.log("Lecture automatique bloquée.");
+
+document.body.addEventListener("click", function(){
+
+musique.play();
+
+},{once:true});
+
+}
+
+};
+
+lancerMusique();
+
+});
+
+</script>
+```
+
+
+<!-- =========================
+SLIDER IMAGES
+========================= -->
+
+<div class="slider">
+
+<img src="img1.png">
+<img src="img2.png">
+<img src="img3.png">
+<img src="img4.png">
+<img src="img5.jpg">
+<img src="img6.jpg">
+<img src="img7.jpg">
+<img src="img8.jpg">
+<img src="img9.jpg">
+<img src="img10.png">
+<img src="img11.jpg">
+
+</div>
+
+<div class="overlay"></div>
+
+<!-- =========================
+ACCUEIL
+========================= -->
+
+<section id="accueil">
+
+<h1>Bienvenue au Centre Polytechnique de Formation</h1>
+
+<p>
+
+Formations professionnelles en Résine Époxy,
+Électrotechnique et Énergies Renouvelables
+
+</p>
+
+<div class="boutons">
+
+<button class="btn resine"
+onclick="choisirFormation('Résine Époxy')">
+
+Résine Époxy
+
+</button>
+
+<button class="btn electro"
+onclick="choisirFormation('Électrotechnique')">
+
+Électrotechnique
+
+</button>
+
+<button class="btn energie"
+onclick="choisirFormation('Énergie Renouvelable')">
+
+Énergie Renouvelable
+
+</button>
+
+</div>
+
+</section>
+
+<!-- =========================
+FORMULAIRE
+========================= -->
+
+<section id="formulaire">
+
+<div class="carte">
+
+<h2>Formulaire d'inscription</h2>
+
+<p id="formationChoisie"></p>
+
+<input type="text"
+id="nom"
+placeholder="Nom">
+
+<input type="text"
+id="prenom"
+placeholder="Prénom">
+
+<input type="number"
+id="age"
+placeholder="Âge">
+
+<input type="email"
+id="email"
+placeholder="Adresse e-mail">
+
+<label>Photo d'identité :</label>
+
+<input type="file"
+id="photo">
+
+<button class="btn valider"
+onclick="choisirPaiement()">
+
+Paiement d'inscription
+
+</button>
+
+<button class="btn valider"
+onclick="validerInscription()">
+
+Valider
+
+</button>
+
+<button class="btn retour"
+onclick="retourAccueil()">
+
+Retour à l'accueil
+
+</button>
+
+<div id="resultat"></div>
+
+</div>
+
+</section>
+
+<!-- =========================
+RÉSEAUX SOCIAUX
+========================= -->
+
+<div class="reseaux">
+
+<h3>📲 Suivez-nous</h3>
+
+<a href="https://facebook.com/groups/27758380700433169/"
+target="_blank"
+style="color:#1877F2">
+
+<i class="fab fa-facebook"></i>
+
+</a>
+
+<a href="https://www.youtube.com/@Centrepolytechniquedeformation"
+target="_blank"
+style="color:#FF0000">
+
+<i class="fab fa-youtube"></i>
+
+</a>
+
+<a href="https://t.me/centrepolytechniquedeformation"
+target="_blank"
+style="color:#0088cc">
+
+<i class="fab fa-telegram"></i>
+
+</a>
+
+<a href="https://wa.me/2290197769375"
+target="_blank"
+style="color:#25D366">
+
+<i class="fab fa-whatsapp"></i>
+
+</a>
+
+<p>📧 juriospetroe@gmail.com</p>
+
+<p>📞 +229 01 97 76 93 75</p>
+
+<p>📍 Centre polytech de formation</p>
+
+</div>
+
+<!-- =========================
+SCRIPT
+========================= -->
+
+<script>
+
+let formation = "";
+
+/* =========================
+CHOISIR FORMATION
+========================= */
+
+function choisirFormation(nom){
+
+formation = nom;
+
+document.getElementById("accueil").style.display = "none";
+
+document.getElementById("formulaire").style.display = "flex";
+
+if(nom === "Résine Époxy"){
+
+document.getElementById("formationChoisie").innerHTML =
+
+"<b>Résine Époxy</b><br><br>\
+70 000 FCFA pour les 20 premiers inscrits<br>\
+90 000 FCFA après les 20 premiers<br>\
+Frais d'inscription : 5 000 FCFA";
+
+}
+
+if(nom === "Électrotechnique"){
+
+document.getElementById("formationChoisie").innerHTML =
+
+"<b>Électrotechnique</b><br><br>\
+Frais de formation : 15 000 FCFA<br>\
+Frais d'inscription : 5 000 FCFA";
+
+}
+
+if(nom === "Énergie Renouvelable"){
+
+document.getElementById("formationChoisie").innerHTML =
+
+"<b>Énergie Renouvelable</b><br><br>\
+Frais de formation : 15 000 FCFA<br>\
+Frais d'inscription : 5 000 FCFA";
+
+}
+
+}
+
+/* =========================
+PAIEMENT
+========================= */
+
+function choisirPaiement(){
+
+alert("https://me.fedapay.com/3pvWF3qu");
+
+}
+
+/* =========================
+VALIDATION
+========================= */
+
+function validerInscription(){
+
+const nom =
+document.getElementById("nom").value.trim();
+
+const prenom =
+document.getElementById("prenom").value.trim();
+
+const age =
+document.getElementById("age").value.trim();
+
+const email =
+document.getElementById("email").value.trim();
+
+const photo =
+document.getElementById("photo").value;
+
+if(!nom || !prenom || !age || !email || !photo){
+
+alert("Veuillez remplir tous les champs.");
+
+return;
+
+}
+
+document.getElementById("resultat").innerHTML =
+
+"✅ Inscription enregistrée avec succès.";
+
+}
+
+/* =========================
+RETOUR
+========================= */
+
+function retourAccueil(){
+
+document.getElementById("formulaire").style.display = "none";
+
+document.getElementById("accueil").style.display = "flex";
+
+document.getElementById("resultat").innerHTML = "";
+
+}
+
+</script>
+
+</body>
+</html>
